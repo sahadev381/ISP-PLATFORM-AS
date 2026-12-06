@@ -7,9 +7,10 @@
 header('Content-Type: application/json');
 
 include 'config.php';
+include 'includes/auth.php';
 include 'includes/bdcom_telnet.php';
 
-$olt_id = $_GET['olt_id'] ?? null;
+$olt_id = isset($_GET['olt_id']) ? (int)$_GET['olt_id'] : null;
 
 if (!$olt_id) {
     // Get all active OLTs
